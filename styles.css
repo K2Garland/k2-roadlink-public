@@ -1,0 +1,559 @@
+
+/* ==========================================
+   BV.16.3E.4 - K2 ROADLINK PUBLIC WEBSITE
+   ========================================== */
+
+:root {
+    --background: #0D0D0D;
+    --surface: #191919;
+    --surface-light: #20252D;
+    --primary: #00AEEF;
+    --primary-hover: #008FC7;
+    --text: #F2F2F2;
+    --muted: #AAB5C4;
+    --border: #30363D;
+}
+
+/* ==========================================
+   GLOBAL SETTINGS
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 5px;
+}
+
+/* ==========================================
+   HEADER AND NAVIGATION
+   ========================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #101010;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 16px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 210px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navigation a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.button-primary {
+    background: var(--primary);
+    color: #071018;
+}
+
+.button-primary:hover {
+    background: var(--primary-hover);
+    color: #FFFFFF;
+}
+
+.button-secondary {
+    border-color: #9CA3AF;
+    background: #10182080;
+    color: #FFFFFF;
+}
+
+.button-secondary:hover {
+    background: #FFFFFF20;
+}
+
+.button-disabled {
+    background: #30363D;
+    color: #C1C7D0;
+    cursor: not-allowed;
+    width: 100%;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(5, 12, 20, 0.55),
+            rgba(5, 12, 20, 0.90)
+        ),
+        url("images/road_background.jpg")
+        center center / cover no-repeat,
+        #102334;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+    color: #FFFFFF;
+}
+
+.hero-description {
+    max-width: 700px;
+    margin: 0 auto 32px;
+    font-size: clamp(18px, 2vw, 23px);
+    color: #D5DCE5;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ==========================================
+   GENERAL SECTIONS
+   ========================================== */
+
+.section {
+    padding: 75px 25px;
+}
+
+.section-alternate {
+    background: #12161C;
+}
+
+.section-heading {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.section-heading p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* ==========================================
+   FEATURE CARDS
+   ========================================== */
+
+.feature-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px 24px;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.feature-card:hover {
+    border-color: var(--primary);
+}
+
+.feature-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.status-label {
+    display: inline-block;
+    background: #18384A;
+    color: #8DDEFF;
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* ==========================================
+   COVERAGE AREA
+   ========================================== */
+
+.coverage-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+}
+
+.coverage-card h3 {
+    font-size: 25px;
+}
+
+.coverage-card p {
+    color: var(--muted);
+}
+
+/* ==========================================
+   MEMBERSHIP PRICING
+   ========================================== */
+
+.pricing-grid {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card h3 {
+    font-size: 23px;
+    text-align: center;
+}
+
+.price {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin: 10px 0 25px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px;
+    flex-grow: 1;
+}
+
+.pricing-card li {
+    position: relative;
+    padding: 12px 0 12px 27px;
+    border-bottom: 1px solid var(--border);
+    color: #D1D5DB;
+}
+
+.pricing-card li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* ==========================================
+   ABOUT AND CONTACT
+   ========================================== */
+
+.about-content,
+.contact-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* ==========================================
+   ROAD SAFETY NOTICE
+   ========================================== */
+
+.safety-notice {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 25px 30px;
+    background: #241F15;
+    border: 1px solid #68532A;
+    border-radius: 10px;
+}
+
+.safety-notice h3 {
+    color: #F5C76A;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.safety-notice p {
+    color: #DDD4C3;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.site-footer {
+    padding: 40px 25px;
+    background: #080808;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.footer-content h3 {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.footer-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.legal-notice {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.copyright {
+    margin-top: 25px;
+}
+
+/* ==========================================
+   TABLET LAYOUT
+   ========================================== */
+
+@media (max-width: 1050px) {
+
+    .nav-container {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    html {
+        scroll-padding-top: 150px;
+    }
+}
+
+/* ==========================================
+   MOBILE LAYOUT
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .nav-container {
+        padding: 12px 16px;
+    }
+
+    .brand-logo {
+        width: 150px;
+    }
+
+    .navigation {
+        gap: 10px 16px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    .button {
+        padding: 11px 18px;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 65px 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .section {
+        padding: 50px 18px;
+    }
+
+    .feature-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card,
+    .pricing-card,
+    .coverage-card {
+        padding: 25px 20px;
+    }
+
+    .safety-notice {
+        margin: 0 18px 35px;
+        padding: 20px;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
